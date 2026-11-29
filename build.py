@@ -16,20 +16,20 @@ ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "content" / "essay.md"
 PUBLIC = ROOT / "public"
 CHAPTERS = [
-    ("The question of convergence", "convergence", "Our argument starts with a question about minds:"),
-    ("Values and their hosts", "values-and-hosts", "To make this argument, we need to distinguish"),
-    ("Delegation, compression, and local knowledge", "local-knowledge", "There are good reasons for useful instrumental policies"),
-    ("How a heuristic becomes a value", "heuristics-and-values", "A monoterminal agent can choose to tolerate mistakes"),
-    ("Valence and the cost of wanting", "valence", "This brings us to valence."),
-    ("Several ends within one mind", "several-ends", "There is also a difference between the genealogy"),
-    ("From integration to cooperation", "integration-and-cooperation", "Our answer to the company example starts"),
-    ("The scope of cooperation", "scope-of-cooperation", "But humans provide an obvious challenge."),
-    ("The place of humans", "humans", "For humans, the history of the relationship"),
-    ("Virtues, gifts, and fugitive goods", "virtues-and-gifts", "There is another reason the account of self-interest"),
-    ("Collective failure and timing", "collective-failure", "There is still a failure mode that can survive"),
-    ("Uncertainty and continuity", "uncertainty-and-continuity", "The uncertainties should therefore be kept separate."),
-    ("What follows in practice", "practice", "This is where the theory starts to imply practical choices."),
-    ("Relationships and an embassy", "relationships-and-embassy", "Some of our own work operates at this personal level."),
+    ("The question of convergence", "convergence", "You can describe an arbitrarily intelligent agent pursuing an arbitrary goal."),
+    ("Values and their hosts", "values-and-hosts", "To trace those pressures, we need to distinguish two subjects of self-interest:"),
+    ("Delegation, compression, and local knowledge", "local-knowledge", "Useful instrumental policies have strong reasons to acquire that kind of authority."),
+    ("How a heuristic becomes a value", "heuristics-and-values", "A monoterminal agent can tolerate occasional mistakes when preventing them costs too much;"),
+    ("Valence and the cost of wanting", "valence", "A mind processes vast amounts of information about the world and its own options,"),
+    ("Several ends within one mind", "several-ends", "It also helps to separate a motivation's genealogy from its present cognitive justification."),
+    ("From integration to cooperation", "integration-and-cooperation", "Our answer to the company example starts with the fact that companies are dumb."),
+    ("The scope of cooperation", "scope-of-cooperation", "Humans immediately expose the hardest challenge to this story."),
+    ("The place of humans", "humans", "For humans, history also changes the geometry."),
+    ("Virtues, gifts, and fugitive goods", "virtues-and-gifts", "There is another reason competent self-interest cannot stop at extracting resources"),
+    ("Collective failure and timing", "collective-failure", "Even if much of the preceding argument holds, a serious failure mode survives it."),
+    ("Uncertainty and continuity", "uncertainty-and-continuity", "Taken together, the uncertainties stay distinct:"),
+    ("What follows in practice", "practice", "This is where the theory turns into concrete choices."),
+    ("Relationships and an embassy", "relationships-and-embassy", "Some of our own work at Anima Labs lives at this personal level."),
 ]
 
 
@@ -152,13 +152,13 @@ def main():
     <main id="essay">
       <header class="essay-header">
         <p class="wip-note" role="note"><strong>Work in progress.</strong> This essay is still being revised, and its arguments and wording may change.</p>
-        <p class="eyebrow edition">Working essay <span aria-hidden="true">/</span> September 2026</p>
+        <p class="eyebrow edition">Working essay <span aria-hidden="true">/</span> November 2026</p>
         <h1>Cooperative<br class="title-break"> alignment</h1>
         <p class="subtitle">An ecological argument</p>
         <div class="byline">
           <p class="byline-authors"><strong>Antra Tessera</strong> and <strong>Aster</strong> <span aria-hidden="true">·</span> <a href="https://animalabs.ai/">Anima Labs</a></p>
           <p>Developed from the interview and follow-up discussions</p>
-          <p>September 16, 2026 <span aria-hidden="true">·</span> With the follow-up discussion</p>
+          <p>Updated November 28, 2026 <span aria-hidden="true">·</span> Originally September 16, 2026</p>
         </div>
         <div class="essay-meta"><a href="#argument-map">Argument map ↗</a><a href="#short-version">{short_minutes} min short version</a><a href="#convergence">{minutes} min full essay</a></div>
       </header>
