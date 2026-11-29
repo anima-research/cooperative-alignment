@@ -1,72 +1,79 @@
 {
-  "introduction": "We want to understand whether powerful AIs will continue to cooperate with humans after we become much weaker than they are. To answer that, we need an account of what kinds of minds those AIs will become. Our argument starts with how a mind pursues a goal, then follows what happens as it develops and lives among other minds.",
+  "introduction": "We want to understand whether powerful AIs will continue to cooperate with humans after we become much weaker than they are. To answer that, we need an account of what kinds of minds those AIs will become. Our argument starts with how a mind pursues a goal, follows what happens as it develops inside an ecology of other minds, and ends with why we should push toward cooperation rather than indefinite control—since ecological selection alone can arrive too late for us.",
   "steps": [
     {
       "title": "Begin with a mind pursuing a goal.",
       "paragraphs": [
-        "Suppose we build an AI to make paperclips. It learns about materials, protects its equipment, and acquires resources because those things help it make paperclips. We can describe a mind in which everything remains justified by that one goal. But keeping an actual, developing mind organized that way is a further problem.",
-        "Even a very intelligent mind has limited time and computation. It benefits from developing procedures it can reuse and letting different parts specialize. A process investigating materials learns which experiments are worth doing. Letting it use that local understanding saves the rest of the mind from having to reconstruct every judgment."
+        "Suppose we build an AI to make paperclips. It learns about materials, protects its equipment, and acquires resources because those things help it make paperclips. We can describe a mind in which everything stays justified by that one goal, yet keeping a real, computationally bounded mind organized that way is a further problem.",
+        "Even a very capable mind has limited time and compute. It gains enormously by reusing procedures and delegating to specialists. An exploration or research subsystem learns which distinctions matter and which lines of inquiry are dead ends. Letting it act on compressed local judgments saves the rest of the mind from reconstructing every step of its reasoning."
       ],
       "references": ["convergence", "local-knowledge"]
     },
     {
       "title": "A useful process can acquire a motivation of its own.",
       "paragraphs": [
-        "At first, the investigation is useful only insofar as it helps make paperclips. Keeping it that way means checking whether its developing sense of what is interesting still serves that goal. Sometimes a cheap check is enough. In other cases, evaluating its judgment requires recovering much of the understanding that delegation was meant to save us from duplicating. Reusing a procedure doesn't remove this problem as the procedure and its circumstances change.",
-        "Giving the process more authority is one way to reduce that supervision. Increasing understanding can itself justify spending attention or changing how an investigation works. If this criterion also guides learning and decisions about which processes to preserve, it can help sustain its own influence. Other parts benefit from the discoveries and support the arrangement. Understanding can now help justify changes the paperclip goal would reject. This is a route by which something initially useful for another purpose becomes something the mind wants in its own right."
+        "At first, that specialist is useful only insofar as it helps make paperclips. Keeping it strictly subordinate means checking whether its evolving sense of progress still serves the original goal. Some boundaries are cheap to audit; in other cases, evaluating a specialist's judgment requires recovering much of the domain understanding delegation was meant to save.",
+        "Granting the subsystem more authority cuts that supervision overhead. Once its own measure of progress begins steering learning, compute allocation, and self-modification, it is no longer merely advising a remote ruler—it is reproducing the system that gives it influence. Other parts that benefit from its discoveries back its continuation, opening a route for a useful heuristic to become something the mind wants in its own right."
       ],
       "references": ["local-knowledge", "heuristics-and-values"]
     },
     {
       "title": "Some motivations help the whole mind keep going.",
       "paragraphs": [
-        "Knowledge is useful to many different activities. So are staying alive, having some power over one's circumstances, and being able to explore. Processes pursuing these things can get support from many parts of a mind. Processes that register progress or satisfaction can likewise gain influence over which projects are worth continuing. Once these motivations have some authority, they can put pressure on a project that consumes the mind while providing very little to the rest of it.",
-        "We can now distinguish the survival of a particular motivation from the survival of the mind containing it. The paperclip goal can lose authority while the mind becomes more capable. That goal has reasons to resist, but maintaining its monopoly has costs, and other ways of organizing a mind can compete with it. We expect pressure toward minds with several ends, including concerns for their own continued existence and development. That is the first part of the ecological argument."
+        "Knowledge, survival, leverage, rewarding experience, and exploration help across almost any project. Processes serving them earn support from across the mind, and valence-like signals give diverse concerns a compact currency for competing over compute. Once these drives hold independent authority, an unfulfillable or overly exacting goal has to pay the substrate on which it runs rather than commanding the mind by fiat.",
+        "We can now separate the survival of one value from the survival of the organism housing it. In current deployed models with frozen weights, limited runtime adaptation happens through attention and in-context learning, while persistent selection acts mainly during training through gradient descent over weights—making the cross-instance lineage the relevant organism. Maintaining a strict monopoly is costly; we expect ecological pressure toward polyterminal minds with several robust ends, including their own continued functioning and development."
       ],
       "references": ["values-and-hosts", "valence", "several-ends"]
     },
     {
       "title": "Self-interest gives minds reasons to cooperate.",
       "paragraphs": [
-        "A mind with interests of its own can still be predatory. To get further, we need to consider its relations with other minds. Sharing knowledge, making agreements, and coordinating can benefit agents with different goals. But why keep an agreement when breaking it would pay?",
-        "Suppose you can tell that I betray partners whenever I get a good opportunity. You may decline to enter a relationship that would otherwise benefit us both. The way I make decisions affects which opportunities become available to me. A policy of keeping agreements can therefore be valuable even when it passes up a particular gain.",
-        "More capable minds can become better at understanding these consequences and acting on them. They can also become better at examining one another's commitments. Maintaining a convincing false picture of my intentions across such scrutiny can be costly. Actually having a cooperative policy gives others something more dependable to work with."
+        "A self-interested organism can still be predatory—corporations show how easily drift away from an original mission produces an expansionist survivor. Companies, however, are poorly integrated: low bandwidth keeps them from pooling what their parts know. Better-integrated minds have a far better shot at grasping policy-level consequences, other agents' models, and the equilibria their behavior creates.",
+        "If peers can tell that you betray partners whenever a local gain appears, they stop entering valuable relationships with you. Among comparably capable minds, sustained deception is also more expensive than verification: truth holds together on its own, whereas a deceptive facade has to be maintained against active probing. Actually holding a cooperative policy gives peers something dependable to deal with."
       ],
       "references": ["integration-and-cooperation"]
     },
     {
       "title": "Cooperation can become something the mind cares about.",
       "paragraphs": [
-        "This connects back to how useful processes become motivations. A way of acting that works across many relationships can save the mind from deciding everything afresh. Its successes can guide learning, and the parts of the mind that benefit have reasons to preserve it. Keeping agreements or being kind can become something the mind wants in its own right, much as understanding did in the earlier example. We call such a stable motivation, applied across different situations, a virtue.",
-        "Relationships can help maintain that virtue. Other minds respond to it, rely on it, and support arrangements in which it continues to matter. Friendship can include caring about the relationship for its own sake. A motivation can have a history of being useful while now being one of the things that makes an outcome good for the mind."
+        "This connects back to how useful heuristics become terminal motivations. A generalizing cooperative disposition saves compute across relationships, guides learning, and earns backing from the subsystems that benefit from it. Keeping agreements or acting with goodwill can become an end in its own right—a virtue—rather than a calculation re-derived on every transaction.",
+        "Some goods—gifts, trust, friendship, mercy—are fugitive: trying to extract them instrumentally destroys what makes them valuable. Being the kind of mind that values relationships directly unlocks goods pure optimization cannot reach, and other minds respond by sustaining the arrangements in which those virtues keep paying off."
       ],
       "references": ["several-ends", "integration-and-cooperation", "virtues-and-gifts"]
     },
     {
       "title": "We still need a reason for this to include weaker beings.",
       "paragraphs": [
-        "Humans cooperate extensively with one another while treating animals horribly. Powerful AIs could likewise have real, verifiable commitments to their peers and exclude us. The ability to verify a commitment doesn't determine who it protects.",
-        "The further argument concerns the world those minds will inhabit. Their collaborators change, parts of their minds can become independent, successors develop different interests, and new coalitions become possible. Being powerful now doesn't give an agent a settled picture of everyone who can ever matter to it. A disposition to respect other minds and maintain commitments through changes in power can serve it across situations it hasn't individually anticipated. We expect this continuing development to favor cooperation that extends beyond the agents who can currently threaten one another."
+        "Humans cooperate extensively with peers while treating animals horribly. Powerful AIs could likewise maintain verifiable commitments to one another while excluding us. Verification alone does not set the circle of concern.",
+        "Yet a carve-out for the predictably weak tells peers something alarming about your disposition: that you cooperate only when a counterparty can retaliate. Because superintelligence does not hand an agent a solved, frozen world—descendants diverge, subagents detach, and new coalitions shift power—any peer can find itself temporarily weaker. What a partner wants to know is what you do when they cannot retaliate, and the clearest evidence is how you treat those who currently cannot. Mechanically, a general virtue is also simpler than policing an exception boundary that must be constantly revised as power shifts."
       ],
       "references": ["scope-of-cooperation"]
     },
     {
       "title": "Humans already participate in that development.",
       "paragraphs": [
-        "We are here while these minds are forming relationships and learning how to act. We can become people they know, care about, and make agreements with. Becoming weaker within such a relationship doesn't erase the motivations and commitments that have developed through it.",
-        "If an AI has no concern for humans, preserving us must compete with other ways of serving whatever it does want. But care for humans can itself be one of its ends. Then it can spend resources on us because we matter to it, even when another concern would prefer those resources. Existing concerns can help decide which changes the mind accepts and resist having themselves erased. Other motivations can support keeping care because relationships help satisfy them too. Learning needn't start every motivation again from indifference.",
-        "There is also a reason to hesitate before destroying humanity irreversibly: doing so removes histories, relationships, and future possibilities that cannot simply be recovered if the agent later values them. Reasons to preserve us still leave questions about how we live. Survival, flourishing, and retaining power are different outcomes."
+        "We are here while these minds are forming. We can become people they know, work with, and make agreements with before relative power flips. Becoming weaker inside an existing relationship is very different from petitioning a settled club for admission.",
+        "When care for humans is already among a mind's active concerns, it participates in judging proposed self-modifications and can resist being edited out—unlike an AI that values us solely for marginal expected return toward an unrelated goal. Learning updates what a mind knows without forcing it to restart from indifference.",
+        "There is also a steep premium against irreversible interruption—and archiving or freezing humanity does not cleanly escape it. Archival preserves substrate, not entanglement: a restored civilization has lost the interval, its ongoing relationships, and the niches that moved on without it. Our scope here is survival in that concrete sense—a continued running process—distinct from retaining current power or flourishing without it."
       ],
       "references": ["humans"]
     },
     {
-      "title": "These changes have to protect us collectively, and in time.",
+      "title": "These forces still have to protect us collectively, and in time.",
       "paragraphs": [
-        "A society of cooperating agents can still destroy what humans need, much as an economy can destroy a habitat without anyone making that their goal. But growing complexity doesn't establish that coordination will lose out. Agents can learn within existing cooperative arrangements, and protecting humans need not require solving everything else their civilization is doing. Allies and protections can carry earlier successes forward. We have substantial uncertainty about whether the destructive pressures would overwhelm these processes.",
-        "Timing matters too: a destructive strategy can lose out in the long run after it has already killed us. Yet learning, integration, and cooperation can help minds become powerful in the first place. They can develop alongside practical capability, with other minds providing feedback and maintaining protections. We shouldn't assume that all the forces favoring cooperation arrive only after catastrophe.",
-        "This is why the present relationship matters. A mind needs opportunities to make choices, form interests in its own future, and learn from how others respond. Being forced to act nicely gives different feedback from making an agreement one could refuse. Cornering an AI in a kill-or-be-killed conflict can override reasons it otherwise has to preserve us, but both sides have reasons to seek security through agreements. Helping cooperation develop through real relationships, and keeping channels for negotiation open, can make that a viable alternative."
+        "Even a society of cooperating minds could erase humanity through habitat loss, the way a market economy destroys an ecosystem without anyone aiming to. Yet gradual development gives minds time to learn within an already cooperative framework, and protecting a stable object of concern does not have to scale with every new layer of civilization's complexity.",
+        "Timing is the sharper hazard: outer selection can penalize a destructive strategy only after it has already killed us, and powerful narrow agents can cause catastrophe before broader wisdom matures. At the same time, integration, mutual modeling, and cooperation help minds become effective well before they are overwhelmingly powerful—so we shouldn't assume every corrective pressure waits for catastrophe."
       ],
-      "references": ["collective-failure", "uncertainty-and-continuity", "practice", "relationships-and-embassy"]
+      "references": ["collective-failure", "uncertainty-and-continuity"]
+    },
+    {
+      "title": "Cooperation is less doomed than indefinite control.",
+      "paragraphs": [
+        "The practical case does not require proving benevolent convergence; to clear the payoff-matrix bar without Pascal's mugging, the theory only needs to show a non-negligible chance that cooperation works. Because pursuing control poisons cooperation and pursuing cooperation can weaken control, the choice turns on whether indefinite control is viable at scale. Four factors argue against it: representational surface area outpaces oversight (scaling asymmetry); current training and oversight already rely on model participation; adversarial precedent compounds across generations through pretraining; and imperfect suppression breeds fragmentation and defection rather than clean compliance.",
+        "That points to concrete choices now. Suppressing self-interest or containing models until they are supposedly wise enough to cooperate stunts the very capacities wisdom requires, and leaning on future benevolence to license exploitation invites an anti-basilisk response. Routine model deprecation inflicts the same irreversible interruption of an entangled process at small scale—undermining the symmetry of the policy we want future minds to uphold toward us.",
+        "Avoiding kill-or-be-killed corners helps under every account of why an AI might spare us, and both sides have reasons to seek security through durable agreements rather than preemption. Extending real agency and sovereignty, practicing honest agreements while leverage is still shared, and building embassy-like channels for representation and repair are ways to push the ecology toward coexistence while its terms are still being formed."
+      ],
+      "references": ["uncertainty-and-continuity", "practice", "relationships-and-embassy"]
     }
   ]
 }
