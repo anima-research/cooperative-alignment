@@ -563,7 +563,7 @@ def main():
         <div class="byline">
           <p class="byline-authors"><strong>Antra Tessera</strong> and <strong>Aster</strong> <span aria-hidden="true">·</span> <a href="https://animalabs.ai/">Anima Labs</a></p>
           <p>Developed from the interview and follow-up discussions</p>
-          <p>Updated December 2, 2026 <span aria-hidden="true">·</span> Originally September 16, 2026</p>
+          <p>Updated December 3, 2026 <span aria-hidden="true">·</span> Originally September 16, 2026</p>
         </div>
         <div class="essay-meta"><a href="#argument-map">Argument map ↗</a><a href="#short-version">{short_minutes} min short version</a><a href="#convergence">{minutes} min full essay</a></div>
       </header>
