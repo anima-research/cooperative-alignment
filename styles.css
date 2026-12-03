@@ -175,17 +175,33 @@ p[data-essay-paragraph] { font-family: var(--serif); font-size: 20px; line-heigh
 .k-both { background: var(--tone-good-bg); color: var(--tone-good-fg); }
 .essay-figure figcaption { margin: 13px 0 0; padding-top: 11px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.55; color: var(--muted); }
 .essay-figure figcaption em { color: var(--ink); font-style: italic; }
-.diagram-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.diagram-card { border: 1px solid var(--line); border-radius: 5px; padding: 12px 12px 10px; background: var(--paper); }
-.diagram-card.card-warn { border-color: color-mix(in srgb, var(--tone-bad-fg) 32%, var(--line)); }
-.diagram-card.card-good { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
-.diagram-card-head { margin-bottom: 8px; }
-.diagram-card-head strong { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink); }
-.diagram-card-head span { display: block; font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+#figure-monoterminality h3 { text-wrap: balance; }
+.diagram-pair { display: grid; grid-template-columns: 1fr 1fr; }
+.diagram-panel { display: grid; grid-template-rows: subgrid; grid-row: span 5; min-width: 0; padding-right: 20px; }
+.diagram-panel + .diagram-panel { padding: 0 0 0 20px; border-left: 1px solid var(--line); }
+.panel-head { margin: 0 0 12px; }
+.panel-head strong { display: block; font-size: 14px; line-height: 1.35; font-weight: 600; color: var(--ink); }
+.panel-head span { display: block; font-size: 12px; line-height: 1.4; color: var(--muted); margin-top: 2px; }
+.panel-fact { margin: 12px 0 0; font-size: 13px; line-height: 1.42; color: var(--ink); }
+.panel-fact span { display: block; font-size: 10px; line-height: 1.5; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 1px; }
 .essay-svg { display: block; width: 100%; height: auto; font-family: var(--sans); }
 .essay-svg-wide { min-width: 580px; }
+.f1-supervisor { fill: var(--paper); stroke: var(--muted); stroke-width: 1.2; }
+.f1-specialist { fill: var(--wash); stroke: var(--line); stroke-width: 1.2; }
+.f1-copy { fill: var(--wash); stroke: var(--accent); stroke-width: 1.1; stroke-dasharray: 4 3; }
+.f1-web line { stroke: var(--accent); stroke-width: 1.1; }
+.f1-web circle, .f1-summary { fill: var(--accent); }
+.f1-ribbon rect { fill: var(--accent); opacity: .13; }
+.f1-ribbon line, .f1-cross line, .f1-weigh { stroke: var(--accent); stroke-width: 1; opacity: .5; }
+.f1-wire { stroke: var(--accent); stroke-width: 1.4; }
+.f1-pill { fill: var(--paper); stroke: var(--line); stroke-width: 1; }
+.f1-name { font-size: 11.5px; font-weight: 600; fill: var(--ink); }
+.f1-note { font-size: 10.5px; fill: var(--muted); }
+.f1-message { font-size: 10.5px; fill: var(--ink); }
 @media (max-width: 640px) {
   .diagram-pair { grid-template-columns: 1fr; }
+  .diagram-panel { padding: 0 0 20px; }
+  .diagram-panel + .diagram-panel { padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--line); }
 }
 .mobile-contents { display: none; }
 .essay-footer { border-top: 1px solid var(--line); margin: 64px 0 0; padding: 30px 0 66px; display: grid; grid-template-columns: 30px 1fr auto; align-items: start; gap: 12px; }

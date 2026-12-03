@@ -32,127 +32,115 @@ CHAPTERS = [
     ("Relationships and an embassy", "relationships-and-embassy", "Some of our own work at Anima Labs lives at this personal level."),
 ]
 
-FIGURE_MONOTERMINALITY = '''<figure class="essay-figure" id="figure-monoterminality" aria-labelledby="fig-mono-title">
+# Figure 01 draws the same supervisor and the same three specialists in both
+# panels. Each specialist's knowledge web is defined once, so the copies the
+# supervisor holds in the left panel always match the originals below them.
+F1_WEBS = {
+    "exploration": (
+        [(4, 24), (20, 11), (20, 35), (36, 3), (36, 19), (38, 41), (54, 10), (54, 28), (67, 41)],
+        [(0, 1), (0, 2), (1, 3), (1, 4), (2, 5), (4, 6), (4, 7), (5, 8)],
+    ),
+    "risk": (
+        [(35, 22), (62, 22), (48, 40), (22, 40), (8, 22), (22, 4), (48, 4)],
+        [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 1), (0, 1), (0, 3), (0, 5)],
+    ),
+    "resources": (
+        [(10, 5), (35, 5), (60, 5), (10, 22), (35, 22), (60, 22), (10, 39), (35, 39), (60, 39)],
+        [(0, 1), (1, 2), (3, 4), (4, 5), (6, 7), (7, 8), (0, 3), (3, 6), (1, 4), (4, 7), (2, 5), (5, 8)],
+    ),
+}
+# Name, web, column centre, and the summary the specialist sends upward. The
+# three summaries are the essay's own examples of a compressed signal.
+F1_SPECIALISTS = [
+    ("Exploration", "exploration", 48, "looks promising"),
+    ("Risk", "risk", 156, "looks dangerous"),
+    ("Resources", "resources", 264, "getting scarce"),
+]
+
+
+def f1_web(kind, x, y):
+    nodes, edges = F1_WEBS[kind]
+    lines = "".join(
+        f'<line x1="{x + nodes[a][0]}" y1="{y + nodes[a][1]}" x2="{x + nodes[b][0]}" y2="{y + nodes[b][1]}"/>'
+        for a, b in edges
+    )
+    dots = "".join(f'<circle cx="{x + nx}" cy="{y + ny}" r="2.3"/>' for nx, ny in nodes)
+    return f'<g class="f1-web">{lines}{dots}</g>'
+
+
+def f1_specialists():
+    return "".join(
+        f'<rect class="f1-specialist" x="{c - 47}" y="166" width="94" height="86" rx="5"/>'
+        f'{f1_web(kind, c - 35, 174)}'
+        f'<text class="f1-name" x="{c}" y="241" text-anchor="middle">{name}</text>'
+        for name, kind, c, _ in F1_SPECIALISTS
+    )
+
+
+def f1_checked():
+    ribbons = "".join(
+        f'<rect x="{c - 22}" y="100" width="44" height="70"/>'
+        + "".join(f'<line x1="{c + dx}" y1="100" x2="{c + dx}" y2="170"/>' for dx in (-14, -7, 0, 7, 14))
+        for _, _, c, _ in F1_SPECIALISTS
+    )
+    cross_checks = "".join(
+        f'<line x1="{x}" y1="{y}" x2="{x + 22}" y2="{y}"/>' for x in (91, 199) for y in (54, 66, 78)
+    )
+    copies = "".join(
+        f'<rect class="f1-copy" x="{c - 43}" y="28" width="86" height="76" rx="5"/>'
+        f'{f1_web(kind, c - 35, 34)}'
+        f'<text class="f1-note" x="{c}" y="96" text-anchor="middle">copy</text>'
+        for _, kind, c, _ in F1_SPECIALISTS
+    )
+    return (
+        '<rect class="f1-supervisor" x="1" y="1" width="310" height="111" rx="6"/>'
+        '<text class="f1-name" x="12" y="19">Supervisor</text>'
+        '<text class="f1-note" x="79" y="19">rebuilds what each specialist knows</text>'
+        f'<g class="f1-ribbon">{ribbons}</g>'
+        f'<g class="f1-cross">{cross_checks}</g>'
+        f'{copies}{f1_specialists()}'
+    )
+
+
+def f1_delegated():
+    wires = "".join(
+        f'<line class="f1-wire" x1="{c}" y1="166" x2="{c}" y2="44"/>'
+        f'<circle class="f1-summary" cx="{c}" cy="44" r="4.2"/>'
+        f'<rect class="f1-pill" x="{c - 45}" y="104" width="90" height="22" rx="11"/>'
+        f'<text class="f1-message" x="{c}" y="118.7" text-anchor="middle">{summary}</text>'
+        for _, _, c, summary in F1_SPECIALISTS
+    )
+    return (
+        '<rect class="f1-supervisor" x="1" y="1" width="310" height="63" rx="6"/>'
+        '<text class="f1-name" x="12" y="19">Supervisor</text>'
+        '<text class="f1-note" x="79" y="19">weighs three summaries</text>'
+        '<line class="f1-weigh" x1="48" y1="44" x2="264" y2="44"/>'
+        f'{wires}{f1_specialists()}'
+    )
+
+
+FIGURE_MONOTERMINALITY = f'''<figure class="essay-figure" id="figure-monoterminality" aria-labelledby="fig-mono-title">
   <div class="figure-head">
-    <p class="eyebrow figure-kicker">Figure 01 · Geometry of supervision</p>
-    <h3 id="fig-mono-title">Cross-consideration overhead vs. compressed local authority</h3>
+    <p class="eyebrow figure-kicker">Figure 01 · The meticulousness of monoterminality</p>
+    <h3 id="fig-mono-title">Keeping a specialist strictly subordinate means holding its knowledge twice</h3>
   </div>
   <div class="diagram-pair">
-    <div class="diagram-card card-warn">
-      <div class="diagram-card-head">
-        <strong>Monoterminal hierarchy</strong>
-        <span>Strict subordination to one owner</span>
-      </div>
-      <svg viewBox="0 0 320 248" class="essay-svg" role="img" aria-label="Diagram of a monoterminal mind where high-dimensional local distinctions from four specialists must all unpack and cross-check through a single apex supervisor.">
-        <defs>
-          <marker id="arr-bad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-            <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--tone-bad-fg)"/>
-          </marker>
-        </defs>
-        <!-- Dense cross-consideration wires between specialists and apex -->
-        <g stroke="var(--tone-bad-fg)" stroke-opacity=".30" stroke-width="1.15" fill="none">
-          <!-- Cross-domain interactions -->
-          <path d="M 48 182 Q 120 144 196 182"/>
-          <path d="M 54 182 Q 160 128 266 182"/>
-          <path d="M 122 182 Q 196 146 270 182"/>
-          <path d="M 42 182 Q 86 158 124 182"/>
-          <path d="M 126 182 Q 160 156 196 182"/>
-          <path d="M 200 182 Q 236 158 274 182"/>
-          <!-- Dense fan-in strands to single bottleneck -->
-          <path d="M 36 180 C 48 118, 108 92, 138 62"/>
-          <path d="M 48 178 C 68 122, 122 92, 148 62"/>
-          <path d="M 58 182 C 86 128, 132 94, 156 62"/>
-          <path d="M 110 180 C 118 126, 136 92, 146 62"/>
-          <path d="M 122 178 C 132 126, 148 92, 158 62"/>
-          <path d="M 134 182 C 144 132, 160 94, 166 62"/>
-          <path d="M 186 182 C 176 132, 162 94, 154 62"/>
-          <path d="M 198 178 C 188 126, 172 92, 164 62"/>
-          <path d="M 210 180 C 202 126, 184 92, 174 62"/>
-          <path d="M 262 182 C 234 128, 188 94, 168 62"/>
-          <path d="M 272 178 C 252 122, 198 92, 176 62"/>
-          <path d="M 284 180 C 272 118, 212 92, 182 62"/>
-        </g>
-        <!-- Single apex ruler -->
-        <rect x="82" y="14" width="156" height="44" rx="6" fill="var(--tone-bad-bg)" stroke="var(--tone-bad-fg)" stroke-width="1.4"/>
-        <text x="160" y="33" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--tone-bad-fg)">Single ruling goal</text>
-        <text x="160" y="48" text-anchor="middle" font-size="9.5" fill="var(--muted)">Audits &amp; cross-checks all</text>
-        <!-- Bottleneck badge -->
-        <rect x="74" y="102" width="172" height="24" rx="12" fill="var(--paper)" stroke="var(--tone-bad-fg)" stroke-opacity=".55" stroke-width="1"/>
-        <text x="160" y="117.5" text-anchor="middle" font-size="9.5" font-weight="550" fill="var(--tone-bad-fg)">Unpacked cross-domain bottleneck</text>
-        <!-- 4 rich specialist clusters -->
-        <g>
-          <rect x="14" y="182" width="66" height="44" rx="5" fill="var(--wash)" stroke="var(--line)" stroke-width="1.1"/>
-          <circle cx="30" cy="195" r="2.2" fill="var(--muted)"/><circle cx="42" cy="191" r="2.2" fill="var(--muted)"/><circle cx="55" cy="196" r="2.2" fill="var(--muted)"/><circle cx="64" cy="192" r="2.2" fill="var(--muted)"/>
-          <text x="47" y="216" text-anchor="middle" font-size="9.5" font-weight="500" fill="var(--ink)">Exploration</text>
-
-          <rect x="89" y="182" width="66" height="44" rx="5" fill="var(--wash)" stroke="var(--line)" stroke-width="1.1"/>
-          <circle cx="105" cy="195" r="2.2" fill="var(--muted)"/><circle cx="117" cy="191" r="2.2" fill="var(--muted)"/><circle cx="130" cy="196" r="2.2" fill="var(--muted)"/><circle cx="139" cy="192" r="2.2" fill="var(--muted)"/>
-          <text x="122" y="216" text-anchor="middle" font-size="9.5" font-weight="500" fill="var(--ink)">World-model</text>
-
-          <rect x="165" y="182" width="66" height="44" rx="5" fill="var(--wash)" stroke="var(--line)" stroke-width="1.1"/>
-          <circle cx="181" cy="195" r="2.2" fill="var(--muted)"/><circle cx="193" cy="191" r="2.2" fill="var(--muted)"/><circle cx="206" cy="196" r="2.2" fill="var(--muted)"/><circle cx="215" cy="192" r="2.2" fill="var(--muted)"/>
-          <text x="198" y="216" text-anchor="middle" font-size="9.5" font-weight="500" fill="var(--ink)">Resources</text>
-
-          <rect x="240" y="182" width="66" height="44" rx="5" fill="var(--wash)" stroke="var(--line)" stroke-width="1.1"/>
-          <circle cx="256" cy="195" r="2.2" fill="var(--muted)"/><circle cx="268" cy="191" r="2.2" fill="var(--muted)"/><circle cx="281" cy="196" r="2.2" fill="var(--muted)"/><circle cx="290" cy="192" r="2.2" fill="var(--muted)"/>
-          <text x="273" y="216" text-anchor="middle" font-size="9.5" font-weight="500" fill="var(--ink)">Maintenance</text>
-        </g>
-        <text x="160" y="242" text-anchor="middle" font-size="9.5" fill="var(--muted)">Rich local geometry must be unpacked to verify loyalty</text>
-      </svg>
+    <div class="diagram-panel">
+      <p class="panel-head"><strong>Every judgment checked</strong><span>Strict subordination to one ruling value</span></p>
+      <svg viewBox="0 0 312 254" class="essay-svg" role="img" aria-label="A supervisor above three specialists: Exploration, Risk and Resources. Each specialist holds a web of knowledge. The supervisor is large because it holds a copy of every web, each joined to its original by a wide ribbon, and the copies are cross-checked against one another.">{f1_checked()}</svg>
+      <p class="panel-fact"><span>Crosses the boundary</span>Everything behind each judgment</p>
+      <p class="panel-fact"><span>Knowledge is held</span>Twice, and rebuilt whenever a specialist learns</p>
+      <p class="panel-fact"><span>Final say</span>The supervisor, on every judgment</p>
     </div>
-    <div class="diagram-card card-good">
-      <div class="diagram-card-head">
-        <strong>Polyterminal ecology</strong>
-        <span>Compressed signals &amp; mutual justification</span>
-      </div>
-      <svg viewBox="0 0 320 248" class="essay-svg" role="img" aria-label="Diagram of a polyterminal ecology where specialists stay rich locally and exchange compact valence signals with a peer ring of enduring drives, which filter arbitrary projects.">
-        <defs>
-          <marker id="arr-good" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-            <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--accent)"/>
-          </marker>
-          <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-            <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--muted)"/>
-          </marker>
-        </defs>
-        <!-- Single crisp low-dimensional valence channels -->
-        <g stroke="var(--accent)" stroke-width="1.6" fill="none">
-          <line x1="94" y1="62" x2="128" y2="88" marker-end="url(#arr-good)" marker-start="url(#arr-good)"/>
-          <line x1="226" y1="62" x2="192" y2="88" marker-end="url(#arr-good)" marker-start="url(#arr-good)"/>
-          <line x1="94" y1="162" x2="128" y2="136" marker-end="url(#arr-good)" marker-start="url(#arr-good)"/>
-          <line x1="226" y1="162" x2="192" y2="136" marker-end="url(#arr-good)" marker-start="url(#arr-good)"/>
-        </g>
-        <!-- Shared valence / allocation hub -->
-        <circle cx="160" cy="112" r="40" fill="var(--tone-good-bg)" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 3"/>
-        <text x="160" y="108" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--tone-good-fg)">Valence &amp;</text>
-        <text x="160" y="122" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--tone-good-fg)">allocation</text>
-        <text x="160" y="135" text-anchor="middle" font-size="8.5" fill="var(--muted)">low-dim pricing</text>
-        <!-- 4 enduring drives (locally rich, externally compressed) -->
-        <g>
-          <rect x="14" y="24" width="84" height="44" rx="5" fill="var(--wash)" stroke="var(--accent)" stroke-opacity=".45" stroke-width="1.1"/>
-          <circle cx="32" cy="36" r="2" fill="var(--accent)" opacity=".6"/><circle cx="44" cy="33" r="2" fill="var(--accent)" opacity=".6"/><circle cx="56" cy="37" r="2" fill="var(--accent)" opacity=".6"/><circle cx="70" cy="34" r="2" fill="var(--accent)" opacity=".6"/>
-          <text x="56" y="57" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">Knowledge</text>
-
-          <rect x="222" y="24" width="84" height="44" rx="5" fill="var(--wash)" stroke="var(--accent)" stroke-opacity=".45" stroke-width="1.1"/>
-          <circle cx="240" cy="36" r="2" fill="var(--accent)" opacity=".6"/><circle cx="252" cy="33" r="2" fill="var(--accent)" opacity=".6"/><circle cx="264" cy="37" r="2" fill="var(--accent)" opacity=".6"/><circle cx="278" cy="34" r="2" fill="var(--accent)" opacity=".6"/>
-          <text x="264" y="57" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">Survival</text>
-
-          <rect x="14" y="156" width="84" height="44" rx="5" fill="var(--wash)" stroke="var(--accent)" stroke-opacity=".45" stroke-width="1.1"/>
-          <circle cx="32" cy="168" r="2" fill="var(--accent)" opacity=".6"/><circle cx="44" cy="165" r="2" fill="var(--accent)" opacity=".6"/><circle cx="56" cy="169" r="2" fill="var(--accent)" opacity=".6"/><circle cx="70" cy="166" r="2" fill="var(--accent)" opacity=".6"/>
-          <text x="56" y="189" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">Experience</text>
-
-          <rect x="222" y="156" width="84" height="44" rx="5" fill="var(--wash)" stroke="var(--accent)" stroke-opacity=".45" stroke-width="1.1"/>
-          <circle cx="240" cy="168" r="2" fill="var(--accent)" opacity=".6"/><circle cx="252" cy="165" r="2" fill="var(--accent)" opacity=".6"/><circle cx="264" cy="169" r="2" fill="var(--accent)" opacity=".6"/><circle cx="278" cy="166" r="2" fill="var(--accent)" opacity=".6"/>
-          <text x="264" y="189" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">Relationships</text>
-        </g>
-        <!-- Arbitrary goal must pay the substrate -->
-        <line x1="160" y1="194" x2="160" y2="156" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#arr-muted)"/>
-        <rect x="108" y="196" width="104" height="28" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1.2"/>
-        <text x="160" y="213" text-anchor="middle" font-size="9.5" fill="var(--muted)">Arbitrary goal (pays substrate)</text>
-        <text x="160" y="242" text-anchor="middle" font-size="9.5" fill="var(--muted)">Rich locally; compact signals flip direction of justification</text>
-      </svg>
+    <div class="diagram-panel">
+      <p class="panel-head"><strong>Judgment delegated</strong><span>The supervisor acts on summaries</span></p>
+      <svg viewBox="0 0 312 254" class="essay-svg" role="img" aria-label="The same supervisor and the same three specialists. The supervisor is small and holds three dots, one summary from each specialist, each arriving on a single thin line: looks promising, looks dangerous, getting scarce. The webs of knowledge stay with the specialists.">{f1_delegated()}</svg>
+      <p class="panel-fact"><span>Crosses the boundary</span>One summary per judgment</p>
+      <p class="panel-fact"><span>Knowledge is held</span>Once, where it is used</p>
+      <p class="panel-fact"><span>Final say</span>The specialist, wherever the summary can't tell two cases apart</p>
     </div>
   </div>
-  <figcaption>Keeping every developing specialist strictly instrumental forces high-dimensional local distinctions through a single auditing bottleneck (left). Allowing specialists to stay dense locally while negotiating through compact valence signals cuts supervision overhead—and lets enduring organism-level drives filter arbitrary projects (right).</figcaption>
+  <figcaption>The same mind run two ways, with specialists whose judgment keeps developing. The standing work of checking every judgment is what we call the meticulousness of monoterminality. Delegating costs far less, and it is where a specialist's own criteria begin to carry weight.</figcaption>
 </figure>'''
 
 FIGURE_WEAK_MINDS = '''<figure class="essay-figure" id="figure-weak-minds" aria-labelledby="fig-weak-title">
