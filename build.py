@@ -253,7 +253,7 @@ FIGURE_WEAK_MINDS = '''<figure class="essay-figure" id="figure-weak-minds" aria-
       <text x="585" y="229" text-anchor="middle" font-size="8.8" fill="var(--tone-good-fg)">no moving boundary</text>
     </svg>
   </div>
-  <figcaption>Against a power-threshold club, how an agent treats minds that cannot retaliate exposes whether its cooperation survives reversals of power. A coalition built on durable, power-independent promises avoids this simple trap—which is the sharper rival we address next.</figcaption>
+  <figcaption>Against a power-threshold club, how an agent treats minds that cannot retaliate exposes whether its cooperation survives reversals of power. A coalition built on durable, power-independent promises tries to avoid this trap—a sharper rival we examine next.</figcaption>
 </figure>'''
 
 FIGURE_OUTCOMES = '''<figure class="essay-figure" id="figure-outcomes" aria-labelledby="fig-outcomes-title">
