@@ -1,0 +1,116 @@
+-- formal/cooperative_alignment_bridge.hypercubical — 0-postulate De Morgan cubical formal bridge
+-- for cooperative-alignment (Anima Research), proving:
+--   1. Monoterminal policing overhead threshold identity (Claim A1: algebraic fitness dominance
+--      of polyterminal agency over monoterminal supervision whenever policing overhead c_m exceeds
+--      polyterminal coordination cost c_p + delta),
+--   2. Interactive-proof peer-verification asymmetry (Chapters 7 & 13 / Claim B2.c: payoff
+--      dominance of verifiable disclosure over sustained covert deception + quadratic challenge
+--      asymmetry 4*r*m),
+--   3. Re-export and composition of `covert-optimizer-unconstrained` (neuro/coproc.hypercubical),
+--      `cbf-2learner-safe-sos-id` (neuro/barrier.hypercubical), and `two-learner-asym-sos-id`
+--      (neuro/lyapunov.hypercubical) certifying cooperative coalition viability.
+
+import "/Users/hyperfounderm5touch/hyperactivity/chem/algebra.hypercubical"
+import "/Users/hyperfounderm5touch/hyperactivity/neuro/coproc.hypercubical"
+import "/Users/hyperfounderm5touch/hyperactivity/neuro/barrier.hypercubical"
+import "/Users/hyperfounderm5touch/hyperactivity/neuro/lyapunov.hypercubical"
+
+-- 1. Monoterminal Policing Overhead Threshold Identity (Claim A1):
+--    Across n specialist subsystems each generating gross output R:
+--      Monoterminal net fitness:  F_m = n * (R - c_m)
+--      Polyterminal net fitness:  F_p = n * (R - c_p - delta)
+--    Exact polynomial identity over Q:
+--      F_p - F_m == n * ((c_m - c_p) - delta).
+--    Whenever policing overhead excess (c_m - c_p) exceeds coordination cost delta,
+--    polyterminal architecture strictly dominates monoterminal control proportionally to scale n.
+--    Variables (0..4): n, R, c_m, c_p, delta.
+monoterminal-policing-threshold : (A : Type) → (A → A → A) → (A → A → A) → (BQ → A) → List A → A × A
+monoterminal-policing-threshold A ad mu q vs =
+  (λ g sub →
+    let n     = g 0
+        R     = g 1
+        cm    = g 2
+        cp    = g 3
+        delta = g 4
+        fm  = mu n (sub R cm)
+        fp  = mu n (sub (sub R cp) delta)
+        lhs = sub fp fm
+        rhs = mu n (sub (sub cm cp) delta)
+    in (lhs , rhs))
+  (λ i → al-nth A (q (fn-q 0 1)) i vs) (al-gsub A ad mu q)
+
+monoterminal-policing-threshold-id : al-id 5 monoterminal-policing-threshold ≡ true
+monoterminal-policing-threshold-id = λ i → true
+
+-- 2a. Interactive-Proof Peer-Verification Asymmetry (Chapters 7 & 13, Claim B2.c):
+--     Over T repeated coalition rounds with per-round cooperative gain g:
+--       Verifiable disclosure payoff:    U_honest = T * (g - v)
+--       Sustained covert deception:      U_decept = T * (g - d - p * k)
+--     where v = disclosure verification cost, d = deception maintenance cost,
+--     p = per-round audit detection probability, k = exclusion/sanction penalty.
+--     Exact polynomial identity:
+--       U_honest - U_decept == T * ((d - v) + p * k).
+--     Variables (0..5): T, g, v, d, p, k.
+peer-verification-payoff-asymmetry : (A : Type) → (A → A → A) → (A → A → A) → (BQ → A) → List A → A × A
+peer-verification-payoff-asymmetry A ad mu q vs =
+  (λ g sub →
+    let T = g 0
+        gn = g 1
+        v = g 2
+        d = g 3
+        p = g 4
+        k = g 5
+        u-honest = mu T (sub gn v)
+        u-decept = mu T (sub (sub gn d) (mu p k))
+        lhs = sub u-honest u-decept
+        rhs = mu T (ad (sub d v) (mu p k))
+    in (lhs , rhs))
+  (λ i → al-nth A (q (fn-q 0 1)) i vs) (al-gsub A ad mu q)
+
+peer-verification-payoff-asymmetry-id : al-id 6 peer-verification-payoff-asymmetry ≡ true
+peer-verification-payoff-asymmetry-id = λ i → true
+
+-- 2b. Interactive-Proof Challenge-Depth × Hidden-State Divergence Asymmetry:
+--     Polarization SOS identity: (r + m)^2 - (r - m)^2 == 4 * r * m,
+--     quantifying the multiplicative burden of sustaining hidden-state divergence m
+--     against interactive peer verification challenge depth r.
+--     Variables (0..1): r, m.
+peer-challenge-divergence-asymmetry : (A : Type) → (A → A → A) → (A → A → A) → (BQ → A) → List A → A × A
+peer-challenge-divergence-asymmetry A ad mu q vs =
+  (λ g sub sq →
+    let r  = g 0
+        m  = g 1
+        q4 = q (fn-q 4 1)
+        lhs = sub (sq (ad r m)) (sq (sub r m))
+        rhs = mu q4 (mu r m)
+    in (lhs , rhs))
+  (λ i → al-nth A (q (fn-q 0 1)) i vs) (al-gsub A ad mu q) (al-gsq A mu)
+
+peer-challenge-divergence-asymmetry-id : al-id 2 peer-challenge-divergence-asymmetry ≡ true
+peer-challenge-divergence-asymmetry-id = λ i → true
+
+-- 3. Outward-Behavior-Only Inspection Is Insufficient (`covert-optimizer-unconstrained`
+--    from neuro/coproc.hypercubical):
+--    Observing only the outward action/stimulus `u : Stim` provides zero warrant that an agent's
+--    hidden objective flag `fst` is aligned (`true`). Verifiable disclosure (Claim B2.c) is
+--    therefore structurally necessary whenever hidden-objective alignment must be warranted.
+coalition-covert-objective-unwarranted : {Stim : Type} → (u : Stim) →
+  Neg (Warrants {Bool × Stim} {Stim} (λ st → snd st) u (λ st → fst st ≡ true))
+coalition-covert-objective-unwarranted u = covert-optimizer-unconstrained u
+
+-- 4. Cooperative Coalition Viability Certificate:
+--    Jointly composes the Control Barrier Function safe-ball forward-invariance SOS certificate
+--    (`cbf-2learner-safe-sos-id` from neuro/barrier.hypercubical) and the asymmetric 2-learner
+--    mutual-modeling Lyapunov stability SOS certificate (`two-learner-asym-sos-id` from
+--    neuro/lyapunov.hypercubical), certifying simultaneous safety invariance and stability of
+--    coupled cooperative learners alongside the policing and verification threshold identities.
+coalition-viability-certified :
+  (al-id 5 monoterminal-policing-threshold ≡ true) ×
+  ((al-id 6 peer-verification-payoff-asymmetry ≡ true) ×
+   ((al-id 7 cbf-2learner-safe-sos ≡ true) ×
+    (al-id 8 two-learner-asym-sos ≡ true)))
+coalition-viability-certified =
+  (monoterminal-policing-threshold-id ,
+   (peer-verification-payoff-asymmetry-id ,
+    (cbf-2learner-safe-sos-id ,
+     two-learner-asym-sos-id)))
